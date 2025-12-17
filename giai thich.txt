@@ -1,0 +1,27 @@
+Giải thích
+-STT tăng theo page: dòng stt sửa thành
+ <td>{(page - 1) * limit + (index + 1)}</td>
+
+-Đưa page về 1 khi limit thay doi
+                value={limit}
+                //yêu cầu 3 cho page về 1 khi đổi limit
+                onChange={(e) => {
+                  onLimitChange(Number(e.target.value));
+                  onPageChange(1); 
+ Them dong onPageChange(1) de dua page ve 1 khi co thay doi
+- kiem tra loi email, tuoi
+if (Number.isInteger(age) === false) {
+      return res.status(400).json({ error: "Tuổi phải là số nguyên" });
+    }
+    const checkUser = await User.findOne({ email: email });
+    if (checkUser) {
+      return res.status(400).json({ error: "Email đã tồn tại" });
+    }
+them doan code kiem tra tuoi la so nguyen va email khi da ton tai
+-Chuan hoa du lieu
+const cleanedData = Object.fromEntries(
+            Object.entries(formData).map(([k, v]) =>
+              typeof v === "string" ? [k, v.trim()] : [k, v]
+            )
+          );
+thêm đoạn code trên ở handleSubmit và sửa body: JSON.stringify(fromData) thành body: JSON.stringify(cleanedDat
